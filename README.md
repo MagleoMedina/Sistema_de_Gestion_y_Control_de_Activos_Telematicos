@@ -1,105 +1,89 @@
-# Sistema de Gestión de Soporte y Mantenimiento FMO 🛠️
+# Sistema de Gestión y Control de Activos Telemáticos (FMO)
 
-Una plataforma web integral diseñada para la Gerencia de Telemática, orientada a agilizar, documentar y controlar los procesos de soporte técnico, mantenimiento de equipos y gestión de pasantes. 
+Plataforma para la Gerencia de Telemática de CVG Ferrominera Orinoco: documenta y controla el soporte técnico, el mantenimiento de equipos, el stock y la gestión de pasantes. Incluye mantenimientos programados, registro de intervenciones en lote, evidencia fotográfica, reportes exportables y una interfaz de escritorio.
 
-El sistema permite la planificación de mantenimientos preventivos, registro de intervenciones en lote, subida de evidencia fotográfica optimizada y generación de reportes estadísticos exportables.
+## Funcionalidades
 
-## ✨ Características Principales
+### Mantenimiento
 
-### 🔧 Mantenimiento de Equipos
-* **Programación:** Agendamiento de mantenimientos por gerencia con asignación de analistas responsables.
-* **Registro en Lote:** Interfaz dinámica para registrar múltiples equipos intervenidos en una sola transacción.
-* **Evidencia Fotográfica:** Subida de imágenes adjuntas a los reportes con **compresión automática (JPEG por Cuantización)** en el servidor para optimizar el almacenamiento.
-* **Historial y Calendario:** Visualización interactiva de mantenimientos programados (Azul) y completados (Naranja) a través de un calendario anual.
+- Programación por gerencia con analistas responsables.
+- Registro en lote de varios equipos en una sola transacción.
+- Evidencia fotográfica con compresión automática a JPEG.
+- Historial y calendario de mantenimientos programados y completados.
 
-### 📊 Reportes y Exportación
-* **Exportación a CSV:** Generación de archivos Excel (CSV con codificación UTF-8 BOM) para garantizar la correcta visualización de caracteres especiales.
-* **Reportes Detallados:** Exportación completa de todos los equipos, especificaciones y observaciones.
-* **Reportes Estadísticos:** Exportación resumida que agrupa la cantidad de equipos/usuarios atendidos por gerencia y fecha.
+### Reportes
 
-### 🎓 Gestión de Pasantes
-* Registro de datos personales, académicos y asignación departamental.
-* Gestión de archivos adjuntos (fotografía de perfil e informe final).
-* **Compresión de Documentos:** Optimización interna de archivos PDF utilizando el algoritmo LZW (vía Apache PDFBox).
+- Exportación a CSV (UTF-8 con BOM) lista para Excel.
+- Reporte detallado de equipos, componentes y observaciones.
+- Reporte estadístico agrupado por gerencia y fecha.
 
-### 🔐 Seguridad y Accesibilidad
-* **Autenticación JWT:** Rutas protegidas mediante tokens web (JSON Web Tokens).
-* **Control de Roles:** Funciones sensibles (como la eliminación de registros y fotos físicas) restringidas exclusivamente a usuarios con rol `ADMIN`.
-* **Diseño Responsivo:** Interfaz adaptable a dispositivos móviles utilizando Bootstrap 5 y menús laterales colapsables.
+### Pasantes
 
----
+- Registro de datos personales y académicos y asignación departamental.
+- Adjuntos de fotografía e informe final, con compresión de PDF (LZW, Apache PDFBox).
 
-## 💻 Stack Tecnológico
+### Seguridad
 
-**Backend (Lógica de Negocio y API):**
-* **Lenguaje:** Java
-* **Framework:** Spring Boot
-* **Persistencia:** Spring Data JPA / Hibernate
-* **Base de Datos:** SQLite (Relacional)
-* **Procesamiento de Archivos:** `javax.imageio` (Imágenes), `Apache PDFBox` (PDFs).
+- Autenticación con JWT.
+- Roles: la eliminación de registros y fotos queda restringida a `ADMIN`.
+- Interfaz responsiva con Bootstrap 5.
 
-**Frontend (Interfaz de Usuario):**
-* **Maquetado:** HTML5, CSS3, Bootstrap 5.
-* **Motor de Plantillas:** EJS (Embedded JavaScript templates).
-* **Interactividad:** JavaScript (Vanilla JS) con la API Fetch para peticiones asíncronas.
-* **Iconos:** Bootstrap Icons.
+## Stack
 
----
+**Backend**
 
-## ⚙️ Instalación y Configuración Local
+- Java 21, Spring Boot 4.0.1
+- Spring Data JPA / Hibernate
+- SQLite
+- Spring Security + JWT (jjwt)
+- Apache PDFBox e `javax.imageio` para archivos
+- Spring AI / cliente de IA para el módulo `IAController`
 
-### Requisitos Previos
-* Java Development Kit (JDK) 17 o superior.
-* Node.js (si el frontend se sirve a través de un servidor Express/Node).
-* Maven (para la gestión de dependencias del backend).
+**Frontend**
 
-### Pasos para ejecutar el proyecto
+- Aplicación de escritorio Electron 33
+- Node.js + Express 5 + EJS
+- Bootstrap Icons, html2canvas, html2pdf, jsPDF
+- Empaquetado con electron-builder (NSIS / AppImage)
 
-#### 1. Clonar el repositorio
+## Estructura
 
-```bash
-git clone https://github.com/tu-usuario/soporte-fmo.git
-cd soporte-fmo
+```
+backendfmo/          # API Spring Boot (controllers, services, repositories, DTOs)
+frontendfmo/         # app Electron + Express
+bruno/               # colección de peticiones
+ENTREGA FINAL/       # documentos de la entrega
 ```
 
-#### 2. Configurar el Backend (Spring Boot)
+## Requisitos
 
-- Navega a la carpeta del backend.
-- Ejecuta Maven para descargar las dependencias:
+- JDK 21 y Maven (wrapper incluido)
+- Node.js 18+
+- Una base SQLite
 
-  ```bash
-  mvn clean install
-  ```
+## Ejecución
 
-- Inicia la aplicación:
+```bash
+# backend
+cd backendfmo
+./mvnw spring-boot:run
 
-  ```bash
-  mvn spring-boot:run
-  ```
+# frontend
+cd frontendfmo
+npm install
+npm start            # servidor Express
+npm run start:electron
+```
 
-> **Nota:** La base de datos SQLite se generará automáticamente según la configuración de `application.properties`.
+Generar el instalador:
 
-#### 3. Configurar el Frontend
+```bash
+cd frontendfmo
+npm run build        # Linux AppImage y Windows NSIS
+```
 
-- Navega a la carpeta del cliente/frontend.
-- Instala las dependencias necesarias:
+## Notas
 
-  ```bash
-  npm install
-  ```
-
-- Inicia el servidor de desarrollo:
-
-  ```bash
-  npm start
-  ```
-
-#### 4. Acceso
-
-Abre tu navegador y dirígete a [http://localhost:3000](http://localhost:3000) (o el puerto configurado en tu servidor frontend).
-
----
-
-## 📝 Licencia y Autoría
-
-Desarrollado para la Gerencia de Telemática de FMO.
+- La base se configura en `backendfmo/src/main/resources/application.yml`; usa una copia local para desarrollo.
+- Los logs de auditoría (`auditoria-sistema.log`) se rotan y comprimen; no se versionan los de producción.
+- El repositorio incluye documentos académicos de la entrega en `ENTREGA FINAL/`.
